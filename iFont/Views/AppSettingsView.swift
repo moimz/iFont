@@ -2,16 +2,9 @@ import SwiftUI
 
 /// iFont 앱 설정 (⌘,): 지금은 업데이트 칸만
 struct AppSettingsView: View {
-	private var version: String {
-		let info = Bundle.main.infoDictionary
-		let v = info?["CFBundleShortVersionString"] as? String ?? "?"
-		let b = info?["CFBundleVersion"] as? String ?? "?"
-		return "\(v) (\(b))"
-	}
-
 	var body: some View {
 		Form {
-			UpdateSection(version: version)
+			UpdateSection(version: AppVersion.text)
 		}
 		.formStyle(.grouped)
 		.frame(width: 440)
@@ -28,7 +21,10 @@ private struct UpdateSection: View {
 		Section {
 			LabeledContent("버전") {
 				HStack(spacing: 8) {
+					// 글 + 버튼을 한 줄에 둘 때 글이 잘리고 버튼 옆이 비지 않게 lineLimit · fixedSize (Ai.md 12번)
 					Text(version).foregroundStyle(.secondary).monospacedDigit()
+						.lineLimit(1).fixedSize()
+						.textSelection(.enabled)
 					Button("업데이트 확인…") { updater.checkForUpdates() }.disabled(!updater.canCheck)
 				}
 			}
@@ -36,7 +32,7 @@ private struct UpdateSection: View {
 		} header: {
 			Text("업데이트")
 		} footer: {
-			Text("하루에 한 번 새 버전이 있는지 확인하고, 있으면 설치할지 묻습니다.").foregroundStyle(.tertiary)
+			Text("하루에 한 번 새 버전이 있는지 확인하고, 있으면 설치할지 묻습니다.")
 		}
 	}
 }

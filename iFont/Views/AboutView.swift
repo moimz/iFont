@@ -6,12 +6,6 @@ import AppKit
 struct AboutView: View {
 	static let windowID = "about"
 
-	private var version: String {
-		let v = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
-		let b = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
-		return "버전 \(v) (\(b))"
-	}
-
 	var body: some View {
 		VStack(spacing: 0) {
 			Image(nsImage: NSApp.applicationIconImage)
@@ -19,7 +13,7 @@ struct AboutView: View {
 				.frame(width: 96, height: 96)
 				.padding(.top, 8)
 			Text("iFont").font(.title2.bold()).padding(.top, 10)
-			Text(version).font(.callout).foregroundStyle(.secondary).padding(.top, 4)
+			Text("버전 " + AppVersion.text).font(.callout).foregroundStyle(.secondary).textSelection(.enabled).padding(.top, 4)
 			Text("SVG 아이콘으로 아이콘 웹폰트(woff2 · css)를 만듭니다").font(.callout).foregroundStyle(.secondary).padding(.top, 2)
 
 			VStack(alignment: .leading, spacing: 12) {
@@ -47,10 +41,7 @@ struct AboutView: View {
 			.overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Color.primary.opacity(0.08)))
 			.clipShape(RoundedRectangle(cornerRadius: 10))
 			.padding(.top, 18)
-
-			Link("github.com/moimz/iFont", destination: URL(string: "https://github.com/moimz/iFont")!)
-				.font(.caption)
-				.padding(.top, 12)
+			// 저장소 주소는 도움말 › iFont GitHub 페이지 에 있어 여기 두지 않는다 (사용자 2026-11-29)
 		}
 		.padding(.horizontal, 20)
 		.padding(.bottom, 20)

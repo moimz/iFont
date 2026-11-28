@@ -61,6 +61,7 @@
 				B10000000000000000000003 /* Frameworks */,
 				B10000000000000000000009 /* Resources */,
 				B10000000000000000000023 /* Thin Sparkle */,
+				B10000000000000000000024 /* Stamp Commit */,
 			);
 			buildRules = (
 			);
@@ -141,6 +142,22 @@
 			shellPath = /bin/sh;
 			shellScript = "sh \"$SRCROOT/Scripts/thin-sparkle.sh\"\n";
 		};
+		B10000000000000000000024 /* Stamp Commit */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Stamp Commit";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "sh \"$SRCROOT/Scripts/stamp-commit.sh\"\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -216,7 +233,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.1;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.moimz.iFont;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				
@@ -245,7 +262,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.1;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.moimz.iFont;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				

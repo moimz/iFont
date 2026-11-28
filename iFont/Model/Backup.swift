@@ -178,8 +178,10 @@ enum BackupMenu {
 		a.informativeText = text
 		a.addButton(withTitle: "확인")
 		if reveal != nil { a.addButton(withTitle: "Finder 에서 보기") }
-		if a.runModal() == .alertSecondButtonReturn, let reveal {
-			NSWorkspace.shared.activateFileViewerSelecting([reveal])
+		AlertSheet.show(a) { response in
+			if response == .alertSecondButtonReturn, let reveal {
+				NSWorkspace.shared.activateFileViewerSelecting([reveal])
+			}
 		}
 	}
 }

@@ -109,9 +109,8 @@ struct IconGroupView: View {
 					.help("그룹 설정")
 			}
 		}
-		.inspector(isPresented: $showSettings) {
+		.sidePanel(isPresented: showSettings) {
 			IconGroupSettingsPanel(group: $group, selection: $selection)
-				.inspectorColumnWidth(min: 280, ideal: 320, max: 400)
 		}
 		.fileImporter(isPresented: $importing, allowedContentTypes: Self.importTypes, allowsMultipleSelection: true) { result in
 			guard case .success(let urls) = result else { return }

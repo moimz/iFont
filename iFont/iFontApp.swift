@@ -43,6 +43,11 @@ struct iFontApp: App {
 				Button("내보내기…") { BackupMenu.exportAll(store) }
 					.keyboardShortcut("e", modifiers: [.command, .shift])
 			}
+			// 도움말: 저장소 · 문제 신고 (Ai.md "도움말 메뉴", 도움말 책이 없어 기본 "iFont 도움말" 은 뺀다)
+			CommandGroup(replacing: .help) {
+				Button("iFont GitHub 페이지") { NSWorkspace.shared.open(URL(string: "https://github.com/moimz/iFont")!) }
+				Button("문제 신고…") { NSWorkspace.shared.open(issueURL) }
+			}
 		}
 
 		// iFont 정보 창
@@ -58,6 +63,14 @@ struct iFontApp: App {
 		Settings {
 			AppSettingsView()
 		}
+	}
+
+	/// 새 이슈 화면, 본문에 앱 · macOS 버전만 미리 채운다 (개인 정보는 넣지 않는다)
+	private var issueURL: URL {
+		let os = ProcessInfo.processInfo.operatingSystemVersion
+		var c = URLComponents(string: "https://github.com/moimz/iFont/issues/new")!
+		c.queryItems = [URLQueryItem(name: "body", value: "\n\n---\niFont \(AppVersion.text) · macOS \(os.majorVersion).\(os.minorVersion).\(os.patchVersion)")]
+		return c.url!
 	}
 
 	/// 개발용 환경변수

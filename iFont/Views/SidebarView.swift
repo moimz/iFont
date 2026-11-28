@@ -68,13 +68,16 @@ struct SidebarView: View {
 			return .handled
 		}
 		.onDeleteCommand { if renaming == nil, selection != .search, let selection, !isLocked(selection) { pendingDelete = selection } }
-		.safeAreaInset(edge: .bottom) {
+		// iSQL 과 같은 모양: 목록 끝을 흐리게 가리는 막대(safeAreaBar) 위에 유리 알약 (사용자 2026-11-29)
+		.safeAreaBar(edge: .bottom) {
 			if dropNote == nil {
-				Label(StorageLocation.shared.isCloud ? "iCloud 동기화" : "이 맥에만 저장", systemImage: StorageLocation.shared.isCloud ? "icloud" : "internaldrive")
-					.font(.caption).foregroundStyle(.secondary)
-					.frame(maxWidth: .infinity, alignment: .leading)
-					.padding(.horizontal, 12).padding(.vertical, 8)
-					.help(StorageLocation.shared.isCloud ? "폰트·아이콘그룹을 iCloud Drive 의 iFont 전용 폴더에 두고 다른 맥과 맞춥니다" : "iCloud 에 로그인돼 있지 않거나 앱 서명에 iCloud 가 없어 이 맥 Application Support/iFont 에 저장합니다")
+				HStack {
+					SyncStatus()
+						.padding(.horizontal, 10).padding(.vertical, 6)
+						.glassEffect(.regular, in: Capsule())
+					Spacer(minLength: 0)
+				}
+				.padding(10)
 			}
 			if let dropNote {
 				Text(dropNote)
@@ -190,5 +193,17 @@ struct SidebarView: View {
 		case .group(let id): "\"\(store.group(id)?.name ?? "")\" 아이콘그룹을 삭제할까요?"
 		case .search, nil: ""
 		}
+	}
+}
+
+/// 사이드바 아래: iCloud 동기화 여부 한 줄 (iSQL SyncStatus 와 같은 모양 · 아이콘 · 색)
+struct SyncStatus: View {
+	var body: some View {
+		let synced = StorageLocation.shared.isCloud
+		Label(synced ? "iCloud 동기화" : "이 맥에만 저장", systemImage: synced ? "checkmark.icloud" : "icloud.slash")
+			.font(.caption)
+			.foregroundStyle(synced ? Color.secondary : Color.orange)
+			.help(synced ? "폰트·아이콘그룹을 iCloud Drive 의 iFont 전용 폴더에 두고 다른 맥과 맞춥니다"
+			             : "iCloud 에 로그인돼 있지 않거나 앱 서명에 iCloud 가 없어 이 맥 Application Support/iFont 에 저장합니다")
 	}
 }

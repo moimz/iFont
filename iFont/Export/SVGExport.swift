@@ -83,7 +83,7 @@ enum SVGExport {
 			let a = NSAlert()
 			a.messageText = "내려받지 못했습니다"
 			a.informativeText = error.localizedDescription
-			a.runModal()
+			AlertSheet.show(a)
 		}
 	}
 

@@ -36,9 +36,8 @@ struct FontEditorView: View {
 						.help("폰트 설정")
 				}
 			}
-			.inspector(isPresented: $showSettings) {
+			.sidePanel(isPresented: showSettings) {
 				FontSettingsPanel(font: $font, onExport: export)
-					.inspectorColumnWidth(min: 280, ideal: 320, max: 400)
 			}
 			.alert("그룹 추가", isPresented: $askSectionName) {
 				TextField("그룹 이름", text: $sectionName)
